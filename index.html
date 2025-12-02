@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js</title>
+</head>
+
+<body>
+    <fieldset>
+        <legend>Falashcard</legend>
+        <p>
+            <label for="">quastion</label>
+            <input type="text" name="" id="question">
+        </p>
+        <p>
+            <label for="">answer</label>
+            <input type="text" name="" id="answer">
+        </p>
+        <button onclick="Add()">Addflashcard</button>
+        <div id="list">
+
+        </div>
+    </fieldset>
+    <script>
+      
+    let flashcards = JSON.parse(localStorage.getItem("flashcards")) || [];
+
+    function Add() {
+        let question1 = document.getElementById("question").value;
+        let answer = document.getElementById("answer").value;
+
+        if (question1.trim() === "" || answer.trim() === "") {
+            alert("Entrez une question et une reponse valides.");
+            return;
+        }
+
+        flashcards.push({ question: question1  , answer });
+        localStorage.setItem("flashcards", JSON.stringify(flashcards));
+
+        displayFlashcards();
+
+        document.getElementById("question").value = "";
+        document.getElementById("answer").value = "";
+    }
+
+</script>
+
+
+</body>
+
+</html>
